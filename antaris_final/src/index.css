@@ -184,6 +184,22 @@ body {
 }
 
 /* Table styles */
+.data-table :is(th, td) {
+  overflow-wrap: normal;
+  word-break: normal;
+  vertical-align: middle;
+  line-height: 1.45;
+}
+.data-table :is(th, .font-mono, td:last-child > button) {
+  white-space: nowrap;
+}
+/* Inventory status and comparison badges stay on one line inside their cells. */
+.data-table td:last-child > span {
+  display: inline-block;
+  vertical-align: middle;
+  white-space: nowrap;
+  line-height: 1.35;
+}
 .data-table th {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
