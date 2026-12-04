@@ -97,7 +97,7 @@ export default function Maintenance() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           {schedule.map(m => (
-            <div key={m.id} style={{
+            <div key={m.id} className="maintenance-row" style={{
               display: "flex",
               gap: 16,
               padding: "16px 20px",
@@ -113,24 +113,24 @@ export default function Maintenance() {
                   {m.daysLeft < 0 ? "DAYS AGO" : "DAYS LEFT"}
                 </div>
               </div>
-              <div style={{ flex: 1 }}>
-                <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 4 }}>
+              <div className="maintenance-record" style={{ flex: 1 }}>
+                <div className="maintenance-title" style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 4 }}>
                   <div className="font-display" style={{ fontSize: 15, fontWeight: 700, color: "#e2e8f0" }}>{m.equipment}</div>
-                  <span style={{ padding: "1px 7px", background: `${priorityColors[m.priority]}12`, border: `1px solid ${priorityColors[m.priority]}30`, borderRadius: 3, fontSize: 9, fontFamily: "JetBrains Mono", color: priorityColors[m.priority], letterSpacing: "0.1em" }}>
+                  <span className="maintenance-badge" style={{ padding: "1px 7px", background: `${priorityColors[m.priority]}12`, border: `1px solid ${priorityColors[m.priority]}30`, borderRadius: 3, fontSize: 9, fontFamily: "JetBrains Mono", color: priorityColors[m.priority], letterSpacing: "0.1em" }}>
                     {m.priority}
                   </span>
                 </div>
                 <div style={{ fontSize: 13, color: "#94a3b8", marginBottom: 4 }}>{m.type}</div>
                 <div style={{ fontSize: 11, color: "#475569", marginBottom: 4 }}>{m.notes}</div>
-                <div style={{ display: "flex", gap: 16, fontSize: 10, color: "#475569" }}>
+                <div className="maintenance-meta" style={{ display: "flex", gap: "4px 16px", fontSize: 10, color: "#475569" }}>
                   <span>ID: <span className="font-mono" style={{ color: "#64748b" }}>{m.id}</span></span>
                   <span>Assignee: <span style={{ color: "#64748b" }}>{m.assignee}</span></span>
                   <span>Duration: <span className="font-mono" style={{ color: "#64748b" }}>{m.duration}</span></span>
                   <span>Due: <span style={{ color: "#64748b" }}>{m.due}</span></span>
                 </div>
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-end" }}>
-                <span style={{ padding: "2px 8px", background: `${statusColors[m.status]}12`, border: `1px solid ${statusColors[m.status]}30`, borderRadius: 3, fontSize: 9, fontFamily: "JetBrains Mono", color: statusColors[m.status], letterSpacing: "0.1em" }}>
+              <div className="maintenance-actions" style={{ display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-end" }}>
+                <span className="maintenance-badge" style={{ padding: "2px 8px", background: `${statusColors[m.status]}12`, border: `1px solid ${statusColors[m.status]}30`, borderRadius: 3, fontSize: 9, fontFamily: "JetBrains Mono", color: statusColors[m.status], letterSpacing: "0.1em" }}>
                   {m.status.toUpperCase()}
                 </span>
                 <div style={{ display: "flex", gap: 6 }}>
