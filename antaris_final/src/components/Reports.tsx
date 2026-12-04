@@ -51,7 +51,7 @@ const reportTypes = [
 
 export default function Reports() {
   return (
-    <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="dashboard-page" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
           <h1 className="font-display" style={{ fontSize: 24, fontWeight: 700, letterSpacing: "0.06em", color: "#e2e8f0" }}>
@@ -59,14 +59,14 @@ export default function Reports() {
           </h1>
           <p style={{ fontSize: 13, color: "#64748b" }}>Automated reporting · AI-generated insights · Export ready</p>
         </div>
-        <div style={{ display: "flex", gap: 8 }}>
+        <div className="layout-wrap" style={{ display: "flex", gap: 8 }}>
           <button onClick={() => alert("Generating all missing daily reports...")} className="btn-secondary" style={{ fontSize: 12 }}>Generate All</button>
           <button onClick={() => alert("Opening schedule configuration...")} className="btn-ghost" style={{ fontSize: 12 }}>Schedule Reports</button>
         </div>
       </div>
 
       {/* Report cards */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+      <div className="layout-grid layout-cards" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, repeat(3, 1fr))", gap: 12 }}>
         {reportTypes.map(r => (
           <div key={r.id} className="kpi-card" style={{ position: "relative", overflow: "hidden" }}>
             <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: `linear-gradient(90deg, transparent, ${r.color}, transparent)` }} />
@@ -83,7 +83,7 @@ export default function Reports() {
               <StatusBadge status={r.status} />
             </div>
             <p style={{ fontSize: 11, color: "#64748b", marginBottom: 14 }}>{r.sub}</p>
-            <div style={{ display: "flex", gap: 6 }}>
+            <div className="layout-wrap" style={{ display: "flex", gap: 6 }}>
               <button onClick={() => alert(`Generating ${r.title}...`)} className="btn-secondary" style={{ flex: 1, fontSize: 11, padding: "6px 10px" }}>Generate</button>
               <button onClick={() => alert(`Previewing ${r.title}...`)} className="btn-ghost" style={{ fontSize: 11, padding: "6px 10px" }}>Preview</button>
               <button onClick={() => alert(`Downloading ${r.id}_report.pdf...`)} className="btn-ghost" style={{ fontSize: 11, padding: "6px 10px" }}>PDF ↓</button>
@@ -97,6 +97,7 @@ export default function Reports() {
         <div style={{ padding: "14px 20px", borderBottom: "1px solid rgba(0,200,232,0.1)" }}>
           <div className="section-label">Recent Report Activity</div>
         </div>
+        <div className="data-table-wrap" role="region" aria-label="Generated reports" tabIndex={0}>
         <table className="data-table" style={{ width: "100%", borderCollapse: "collapse" }}>
           <thead>
             <tr>
@@ -126,6 +127,7 @@ export default function Reports() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

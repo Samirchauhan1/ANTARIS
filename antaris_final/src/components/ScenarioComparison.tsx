@@ -93,22 +93,22 @@ export default function ScenarioComparison() {
   const safest = keys.reduce((a, b) => scenarios[a].riskScore < scenarios[b].riskScore ? a : b);
 
   return (
-    <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+    <div className="dashboard-page" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
+      <div className="layout-wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
           <h1 className="font-display" style={{ fontSize: 24, fontWeight: 700, letterSpacing: "0.06em", color: "#e2e8f0" }}>
             SCENARIO COMPARISON
           </h1>
           <p style={{ fontSize: 13, color: "#64748b" }}>Baseline vs Scenario A vs Scenario B · AI risk assessment · Safest path identification</p>
         </div>
-        <div style={{ display: "flex", gap: 8 }}>
+        <div className="layout-wrap" style={{ display: "flex", gap: 8 }}>
           <button className="btn-secondary" style={{ fontSize: 12 }}>Apply Safest Scenario</button>
           <button className="btn-ghost" style={{ fontSize: 12 }}>Export Report</button>
         </div>
       </div>
 
       {/* Scenario header cards */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
+      <div className="layout-grid layout-cards" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 1fr 1fr)", gap: 12 }}>
         {keys.map(k => {
           const s = scenarios[k];
           const isSafest = k === safest;
@@ -129,7 +129,7 @@ export default function ScenarioComparison() {
               <div style={{ fontSize: 12, color: "#64748b", marginBottom: 14 }}>{s.sub}</div>
 
               {/* Risk score ring */}
-              <div style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: 14 }}>
+              <div className="layout-wrap" style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: 14 }}>
                 <RiskGauge score={s.riskScore} color={s.color}/>
                 <div>
                   <div className="section-label" style={{ marginBottom: 2 }}>Risk Score</div>
@@ -163,7 +163,7 @@ export default function ScenarioComparison() {
       </div>
 
       {/* Charts */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+      <div className="layout-grid layout-charts" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 1fr)", gap: 12 }}>
         {/* Radar */}
         <div className="chart-container">
           <div style={{ marginBottom: 10 }}>
@@ -206,9 +206,9 @@ export default function ScenarioComparison() {
 
       {/* Metric comparison table */}
       <div className="glass" style={{ borderRadius: 8, overflow: "hidden" }}>
-        <div style={{ padding: "14px 20px", borderBottom: "1px solid rgba(0,200,232,0.1)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div className="layout-wrap" style={{ padding: "14px 20px", borderBottom: "1px solid rgba(0,200,232,0.1)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div className="section-label">Detailed Metric Comparison</div>
-          <div style={{ display: "flex", gap: 16 }}>
+          <div className="layout-wrap" style={{ display: "flex", gap: 16 }}>
             {keys.map(k => (
               <div key={k} style={{ display: "flex", alignItems: "center", gap: 5 }}>
                 <span style={{ width: 8, height: 8, borderRadius: "50%", background: scenarios[k].color, display: "inline-block" }}/>
@@ -217,6 +217,7 @@ export default function ScenarioComparison() {
             ))}
           </div>
         </div>
+        <div className="data-table-wrap" role="region" aria-label="Scenario comparison metrics" tabIndex={0}>
         <table className="data-table" style={{ width: "100%", borderCollapse: "collapse" }}>
           <thead>
             <tr>
@@ -265,13 +266,14 @@ export default function ScenarioComparison() {
             })}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* AI Recommendation */}
       <div style={{ padding: "16px 20px", background: "rgba(0,200,232,0.04)", border: "1px solid rgba(0,200,232,0.2)", borderRadius: 8, position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: "linear-gradient(90deg, transparent, #00c8e8, transparent)" }}/>
         <div className="font-mono" style={{ fontSize: 9, color: "#00c8e8", letterSpacing: "0.15em", marginBottom: 10 }}>AI RECOMMENDATION</div>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
+        <div className="layout-grid layout-cards" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 1fr 1fr)", gap: 12 }}>
           <div>
             <div className="font-display" style={{ fontSize: 13, fontWeight: 700, color: "#10b981", marginBottom: 4 }}>✓ Baseline is safest</div>
             <p style={{ fontSize: 11, color: "#94a3b8" }}>Maintain current operations. Risk score of 12 is well within acceptable operational parameters.</p>

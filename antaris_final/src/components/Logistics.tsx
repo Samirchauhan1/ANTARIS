@@ -25,8 +25,8 @@ const statusColors: Record<string, string> = {
 
 export default function Logistics() {
   return (
-    <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+    <div className="dashboard-page" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
+      <div className="layout-wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
           <h1 className="font-display" style={{ fontSize: 24, fontWeight: 700, letterSpacing: "0.06em", color: "#e2e8f0" }}>
             LOGISTICS & RESOURCE COMMAND
@@ -36,7 +36,7 @@ export default function Logistics() {
         <button className="btn-primary" style={{ fontSize: 12 }}>Request Resupply</button>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "240px 1fr", gap: 16 }}>
+      <div className="layout-grid layout-split" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 240px 1fr)", gap: 16 }}>
         {/* Fuel tank visual */}
         <div className="glass" style={{ borderRadius: 8, padding: 20, display: "flex", flexDirection: "column", alignItems: "center" }}>
           <div className="section-label" style={{ marginBottom: 16 }}>Primary Fuel Storage</div>
@@ -81,7 +81,7 @@ export default function Logistics() {
                 <Area type="monotone" dataKey="forecast" stroke="#0ea5e9" strokeWidth={1.5} fill="none" dot={false} strokeDasharray="3 2" name="Forecast (L)"/>
               </AreaChart>
             </ResponsiveContainer>
-            <div style={{ display: "flex", gap: 16, marginTop: 8 }}>
+            <div className="layout-wrap" style={{ display: "flex", gap: 16, marginTop: 8 }}>
               <div className="font-mono" style={{ fontSize: 10, color: "#f59e0b" }}>━ Actual consumption</div>
               <div className="font-mono" style={{ fontSize: 10, color: "#0ea5e9" }}>╌ Forecast</div>
               <div className="font-mono" style={{ fontSize: 10, color: "#10b981" }}>▲ Resupply: Sep 20</div>
@@ -89,7 +89,7 @@ export default function Logistics() {
           </div>
 
           {/* AI prediction strip */}
-          <div style={{ padding: "12px 16px", background: "rgba(0,200,232,0.05)", border: "1px solid rgba(0,200,232,0.15)", borderRadius: 6, display: "flex", gap: 24 }}>
+          <div className="layout-wrap" style={{ padding: "12px 16px", background: "rgba(0,200,232,0.05)", border: "1px solid rgba(0,200,232,0.15)", borderRadius: 6, display: "flex", gap: 24 }}>
             <div>
               <div className="font-mono" style={{ fontSize: 9, color: "#00c8e8", letterSpacing: "0.1em", marginBottom: 4 }}>AI PREDICTION</div>
               <p style={{ fontSize: 12, color: "#94a3b8" }}>Estimated depletion: <strong style={{ color: "#ef4444" }}>18 Sept 2026</strong> · Next resupply: <strong style={{ color: "#10b981" }}>20 Sept 2026</strong></p>
@@ -104,13 +104,14 @@ export default function Logistics() {
 
       {/* Inventory table */}
       <div className="glass" style={{ borderRadius: 8, overflow: "hidden" }}>
-        <div style={{ padding: "14px 16px", borderBottom: "1px solid rgba(0,200,232,0.1)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div className="layout-wrap" style={{ padding: "14px 16px", borderBottom: "1px solid rgba(0,200,232,0.1)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div className="section-label">Inventory Status</div>
-          <div style={{ display: "flex", gap: 8 }}>
+          <div className="layout-wrap" style={{ display: "flex", gap: 8 }}>
             <button className="btn-ghost" style={{ fontSize: 11, padding: "4px 10px" }}>Export CSV</button>
             <button className="btn-secondary" style={{ fontSize: 11, padding: "4px 10px" }}>Update Stock</button>
           </div>
         </div>
+        <div className="data-table-wrap" role="region" aria-label="Resource inventory" tabIndex={0}>
         <table className="data-table" style={{ width: "100%", borderCollapse: "collapse" }}>
           <thead>
             <tr>
@@ -143,6 +144,7 @@ export default function Logistics() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

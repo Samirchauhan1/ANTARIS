@@ -64,8 +64,8 @@ const statusColors: Record<string, string> = {
 
 export default function Maintenance() {
   return (
-    <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+    <div className="dashboard-page" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
+      <div className="layout-wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
           <h1 className="font-display" style={{ fontSize: 24, fontWeight: 700, letterSpacing: "0.06em", color: "#e2e8f0" }}>
             MAINTENANCE CONTROL
@@ -76,7 +76,7 @@ export default function Maintenance() {
       </div>
 
       {/* Stats */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10 }}>
+      <div className="layout-grid layout-metrics" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, repeat(4, 1fr))", gap: 10 }}>
         {[
           { label: "Critical Pending", value: "1", color: "#ef4444" },
           { label: "Scheduled (30d)", value: "3", color: "#00c8e8" },

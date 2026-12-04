@@ -61,7 +61,7 @@ const stations = {
 
 export default function Comparison() {
   return (
-    <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="dashboard-page" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
       <div>
         <h1 className="font-display" style={{ fontSize: 24, fontWeight: 700, letterSpacing: "0.06em", color: "#e2e8f0" }}>
           MAITRI vs BHARATI
@@ -70,7 +70,7 @@ export default function Comparison() {
       </div>
 
       {/* Station summary headers */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 16, alignItems: "center" }}>
+      <div className="layout-grid layout-comparison" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr auto 1fr)", gap: 16, alignItems: "center" }}>
         <StationSummary station="MAITRI" data={stations.MAITRI} color="#00c8e8" />
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
           <div style={{ width: 1, height: 40, background: "linear-gradient(to bottom, transparent, rgba(0,200,232,0.3), transparent)" }} />
@@ -81,7 +81,7 @@ export default function Comparison() {
       </div>
 
       {/* Charts */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+      <div className="layout-grid layout-charts" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 1fr)", gap: 14 }}>
         {/* Radar */}
         <div className="glass" style={{ borderRadius: 8, padding: 16 }}>
           <div className="section-label" style={{ marginBottom: 12 }}>Performance Radar</div>
@@ -119,6 +119,7 @@ export default function Comparison() {
         <div style={{ padding: "14px 20px", borderBottom: "1px solid rgba(0,200,232,0.1)" }}>
           <div className="section-label">Detailed Metrics Comparison</div>
         </div>
+        <div className="data-table-wrap" role="region" aria-label="Station comparison metrics" tabIndex={0}>
         <table className="data-table" style={{ width: "100%", borderCollapse: "collapse" }}>
           <thead>
             <tr>
@@ -154,6 +155,7 @@ export default function Comparison() {
             })}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );
@@ -166,7 +168,7 @@ function StationSummary({ station, data, color }: { station: string; data: typeo
   return (
     <div className="glass" style={{ borderRadius: 8, padding: 20, position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: `linear-gradient(90deg, transparent, ${color}, transparent)` }} />
-      <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+      <div className="layout-wrap" style={{ display: "flex", gap: 16, alignItems: "center" }}>
         <svg width="90" height="90">
           <circle cx="45" cy="45" r={r} fill="none" stroke="rgba(148,163,184,0.1)" strokeWidth="6"/>
           <circle cx="45" cy="45" r={r} fill="none" stroke={color} strokeWidth="6"
@@ -180,7 +182,7 @@ function StationSummary({ station, data, color }: { station: string; data: typeo
         <div style={{ flex: 1 }}>
           <div className="font-display" style={{ fontSize: 20, fontWeight: 700, color: "#e2e8f0", letterSpacing: "0.06em" }}>{station}</div>
           <div style={{ fontSize: 11, color: "#475569", marginBottom: 10 }}>{data.location}</div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+          <div className="layout-grid layout-metrics" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 1fr)", gap: 6 }}>
             {[
               { label: "Crew", value: String(data.crew) },
               { label: "Energy", value: data.energy },

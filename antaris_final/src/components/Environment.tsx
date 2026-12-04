@@ -33,8 +33,8 @@ const forecast = [
 export default function Environment() {
   const [timeframe, setTimeframe] = useState("24H");
   return (
-    <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+    <div className="dashboard-page" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
+      <div className="layout-wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
           <h1 className="font-display" style={{ fontSize: 24, fontWeight: 700, letterSpacing: "0.06em", color: "#e2e8f0" }}>
             ENVIRONMENTAL INTELLIGENCE
@@ -49,7 +49,7 @@ export default function Environment() {
       </div>
 
       {/* Current conditions */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 10 }}>
+      <div className="layout-grid layout-metrics" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, repeat(5, 1fr))", gap: 10 }}>
         {[
           { label: "Temperature", value: "-25°C", sub: "Feels like -33°C", color: "#00c8e8", trend: "↓", icon: "🌡" },
           { label: "Humidity", value: "62%", sub: "Relative humidity", color: "#64748b", trend: "→", icon: "💧" },
@@ -71,7 +71,7 @@ export default function Environment() {
       </div>
 
       {/* Charts + forecast */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 240px", gap: 16 }}>
+      <div className="layout-grid layout-split" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 240px)", gap: 16 }}>
         {/* Charts */}
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <EnvChart title="Temperature (°C)" sub="24-hour with anomaly markers">
@@ -94,7 +94,7 @@ export default function Environment() {
             </ResponsiveContainer>
           </EnvChart>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="layout-grid layout-charts" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 1fr)", gap: 12 }}>
             <EnvChart title="Wind Speed (km/h)" sub="Speed and gust readings">
               <ResponsiveContainer width="100%" height={100}>
                 <AreaChart data={windData}>

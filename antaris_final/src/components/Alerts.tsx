@@ -94,22 +94,22 @@ export default function Alerts() {
   };
 
   return (
-    <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+    <div className="dashboard-page" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
+      <div className="layout-wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
           <h1 className="font-display" style={{ fontSize: 24, fontWeight: 700, letterSpacing: "0.06em", color: "#e2e8f0" }}>
             MISSION ALERTS
           </h1>
           <p style={{ fontSize: 13, color: "#64748b" }}>Real-time alert monitoring · Recommended actions · Station intelligence</p>
         </div>
-        <div style={{ display: "flex", gap: 8 }}>
+        <div className="layout-wrap" style={{ display: "flex", gap: 8 }}>
           <button onClick={() => setAcknowledged(new Set(alerts.map(a => a.id)))} className="btn-secondary" style={{ fontSize: 12 }}>Acknowledge All</button>
           <button onClick={() => alert("Exported alerts_log.csv")} className="btn-ghost" style={{ fontSize: 12 }}>Export Log</button>
         </div>
       </div>
 
       {/* Filter tabs */}
-      <div style={{ display: "flex", gap: 6 }}>
+      <div className="layout-wrap" style={{ display: "flex", gap: 6 }}>
         {(["all", "critical", "warning", "info", "resolved"] as const).map(f => {
           const meta = f !== "all" ? priorityMeta[f] : { color: "#94a3b8", bg: "", label: "ALL", border: "" };
           const isActive = filter === f;
@@ -161,8 +161,8 @@ export default function Alerts() {
                 transition: "opacity 0.2s",
               }}
             >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
-                <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+              <div className="layout-wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
+                <div className="layout-wrap" style={{ display: "flex", gap: 12, alignItems: "center" }}>
                   <span style={{ padding: "2px 10px", background: `${meta.color}18`, border: `1px solid ${meta.color}30`, borderRadius: 3, fontSize: 9, fontFamily: "JetBrains Mono", color: meta.color, letterSpacing: "0.12em" }}>
                     {meta.label}
                   </span>
@@ -175,7 +175,7 @@ export default function Alerts() {
               <div className="font-display" style={{ fontSize: 16, fontWeight: 700, color: "#e2e8f0", marginBottom: 6 }}>{alert.title}</div>
               <p style={{ fontSize: 12, color: "#94a3b8", lineHeight: 1.6, marginBottom: 12 }}>{alert.description}</p>
 
-              <div style={{ display: "flex", gap: 16, marginBottom: 12 }}>
+              <div className="layout-wrap" style={{ display: "flex", gap: 16, marginBottom: 12 }}>
                 <div style={{ padding: "6px 10px", background: "rgba(7,13,26,0.6)", borderRadius: 4, border: "1px solid rgba(148,163,184,0.08)" }}>
                   <div className="section-label" style={{ marginBottom: 2 }}>Current Value</div>
                   <div className="font-mono" style={{ fontSize: 12, color: meta.color, fontWeight: 600 }}>{alert.currentValue}</div>
@@ -192,8 +192,8 @@ export default function Alerts() {
               </div>
 
               {alert.priority !== "resolved" && (
-                <div style={{ display: "flex", gap: 8 }}>
-                  <button onClick={() => alert(`Investigating ${alert.system}...`)} className="btn-primary" style={{ fontSize: 11, padding: "6px 14px" }}>Investigate</button>
+                <div className="layout-wrap" style={{ display: "flex", gap: 8 }}>
+                  <button onClick={() => window.alert(`Investigating ${alert.system}...`)} className="btn-primary" style={{ fontSize: 11, padding: "6px 14px" }}>Investigate</button>
                   <button
                     className="btn-secondary"
                     style={{ fontSize: 11, padding: "6px 14px" }}
@@ -201,7 +201,7 @@ export default function Alerts() {
                   >
                     {isAcked ? "✓ Acknowledged" : "Acknowledge"}
                   </button>
-                  <button onClick={() => alert(`Opening ${alert.system} diagnostics...`)} className="btn-ghost" style={{ fontSize: 11, padding: "6px 14px" }}>View System</button>
+                  <button onClick={() => window.alert(`Opening ${alert.system} diagnostics...`)} className="btn-ghost" style={{ fontSize: 11, padding: "6px 14px" }}>View System</button>
                 </div>
               )}
             </div>

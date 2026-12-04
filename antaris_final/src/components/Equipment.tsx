@@ -60,15 +60,15 @@ export default function Equipment() {
   });
 
   return (
-    <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+    <div className="dashboard-page" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
+      <div className="layout-wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
           <h1 className="font-display" style={{ fontSize: 24, fontWeight: 700, letterSpacing: "0.06em", color: "#e2e8f0" }}>
             EQUIPMENT INTELLIGENCE
           </h1>
           <p style={{ fontSize: 13, color: "#64748b" }}>Health monitoring · Predictive maintenance · Failure risk analysis</p>
         </div>
-        <div style={{ display: "flex", gap: 8 }}>
+        <div className="layout-wrap" style={{ display: "flex", gap: 8 }}>
           {["All", "Warning", "Critical"].map(f => (
             <button key={f} onClick={() => setFilter(f)} className="btn-ghost" style={{ fontSize: 11, padding: "4px 10px", background: filter === f ? "rgba(0,200,232,0.1)" : "transparent", color: filter === f ? "#00c8e8" : "inherit" }}>{f}</button>
           ))}
@@ -76,7 +76,7 @@ export default function Equipment() {
       </div>
 
       {/* Summary KPIs */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10 }}>
+      <div className="layout-grid layout-metrics" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, repeat(4, 1fr))", gap: 10 }}>
         {[
           { label: "Overall Health", value: "87%", color: "#10b981" },
           { label: "Items Normal", value: "4 / 6", color: "#10b981" },
@@ -91,7 +91,7 @@ export default function Equipment() {
       </div>
 
       {/* Equipment cards */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+      <div className="layout-grid layout-cards" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, repeat(3, 1fr))", gap: 12 }}>
         {filteredEquipment.map(eq => (
           <EquipmentCard key={eq.id} eq={eq} />
         ))}
@@ -99,7 +99,7 @@ export default function Equipment() {
 
       {/* Predictive maintenance */}
       <div className="glass" style={{ borderRadius: 8, overflow: "hidden" }}>
-        <div style={{ padding: "14px 20px", borderBottom: "1px solid rgba(0,200,232,0.1)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div className="layout-wrap" style={{ padding: "14px 20px", borderBottom: "1px solid rgba(0,200,232,0.1)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div>
             <div className="font-display" style={{ fontSize: 15, fontWeight: 700, color: "#e2e8f0" }}>Predictive Maintenance Schedule</div>
             <div className="section-label" style={{ marginTop: 2 }}>AI-generated maintenance predictions based on sensor telemetry</div>
@@ -107,7 +107,7 @@ export default function Equipment() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           {upcoming.map((m, i) => (
-            <div key={i} style={{
+            <div className="equipment-maintenance-row" key={i} style={{
               display: "flex",
               alignItems: "center",
               gap: 16,
@@ -125,7 +125,7 @@ export default function Equipment() {
               <div style={{ padding: "3px 10px", background: `${m.risk}12`, border: `1px solid ${m.risk}30`, borderRadius: 4, fontSize: 10, fontFamily: "JetBrains Mono", color: m.risk, letterSpacing: "0.1em" }}>
                 {m.urgency}
               </div>
-              <div style={{ display: "flex", gap: 6 }}>
+              <div className="layout-wrap" style={{ display: "flex", gap: 6 }}>
                 <button className="btn-secondary" style={{ fontSize: 11, padding: "5px 12px" }}>Schedule</button>
                 <button onClick={() => setInspectEq(m.eq)} className="btn-ghost" style={{ fontSize: 11, padding: "5px 12px" }}>Inspect</button>
               </div>
@@ -135,7 +135,7 @@ export default function Equipment() {
       </div>
 
       {inspectEq && (
-        <div style={{ position: "fixed", top: 0, right: 0, bottom: 0, width: 400, background: "rgba(7,13,26,0.95)", borderLeft: "1px solid rgba(0,200,232,0.2)", zIndex: 1000, padding: 24, backdropFilter: "blur(12px)", boxShadow: "-4px 0 24px rgba(0,0,0,0.5)" }}>
+        <div className="equipment-inspector" style={{ position: "fixed", top: 0, right: 0, bottom: 0, width: 400, background: "rgba(7,13,26,0.95)", borderLeft: "1px solid rgba(0,200,232,0.2)", zIndex: 1000, padding: 24, backdropFilter: "blur(12px)", boxShadow: "-4px 0 24px rgba(0,0,0,0.5)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
             <h2 className="font-display" style={{ fontSize: 20, color: "#e2e8f0" }}>Inspection: {inspectEq}</h2>
             <button onClick={() => setInspectEq(null)} className="btn-ghost" style={{ fontSize: 16, width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>

@@ -91,10 +91,10 @@ export default function Overview({ station }: { station: string }) {
   }, []);
 
   return (
-    <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 14 }}>
+    <div className="dashboard-page" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 14 }}>
 
       {/* ── Header ── */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+      <div className="layout-wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
           <div style={{ fontSize: 10, fontFamily: "'JetBrains Mono'", color: "#475569", letterSpacing: "0.12em", marginBottom: 4 }}>
             SIH26060 · ANTARCTIC DIGITAL TWIN · NCPOR / MoES
@@ -106,7 +106,7 @@ export default function Overview({ station }: { station: string }) {
             {p.lat} · {p.desc} · Remote Operations Centre, NCPOR
           </p>
         </div>
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        <div className="layout-wrap" style={{ display: "flex", gap: 8, alignItems: "center" }}>
           <LiveBadge />
           <div className="font-mono" style={{ fontSize: 10, color: "#2d3d50", padding: "4px 10px", border: "1px solid rgba(0,200,232,0.08)", borderRadius: 4 }}>
             SYNC: {syncSecs}s AGO
@@ -123,7 +123,7 @@ export default function Overview({ station }: { station: string }) {
       </div>
 
       {/* ── Phase strip: MONITOR → PREDICT → SIMULATE → DECIDE ── */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
+      <div className="layout-grid layout-metrics" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, repeat(4, 1fr))", gap: 8 }}>
         {phases.map((ph, i) => (
           <div key={ph.id} style={{
             padding: "10px 14px", borderRadius: 8,
@@ -144,7 +144,7 @@ export default function Overview({ station }: { station: string }) {
       </div>
 
       {/* ── Row 1: Health index + KPI grid ── */}
-      <div style={{ display: "grid", gridTemplateColumns: "220px 1fr", gap: 12 }}>
+      <div className="layout-grid layout-split" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 220px 1fr)", gap: 12 }}>
         <div className="kpi-card glow-cyan" style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "20px 16px", position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: "linear-gradient(90deg, transparent, #00c8e8, transparent)" }} />
           <div className="section-label" style={{ marginBottom: 14 }}>Station Health Index</div>
@@ -170,7 +170,7 @@ export default function Overview({ station }: { station: string }) {
           </div>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
+        <div className="layout-grid layout-cards" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, repeat(3, 1fr))", gap: 10 }}>
           {kpiDef(p).map(k => (
             <div key={k.label} className="kpi-card" style={{ position: "relative" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 6 }}>
@@ -198,7 +198,7 @@ export default function Overview({ station }: { station: string }) {
       </div>
 
       {/* ── Row 2: Cascade + Intelligence + AI insight ── */}
-      <div style={{ display: "grid", gridTemplateColumns: "200px 1fr 260px", gap: 12 }}>
+      <div className="layout-grid layout-wide" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 200px 1fr 260px)", gap: 12 }}>
 
         {/* Interconnected cascade (SIH document diagram) */}
         <div className="glass" style={{ borderRadius: 8, padding: "14px 16px" }}>
@@ -277,7 +277,7 @@ export default function Overview({ station }: { station: string }) {
       </div>
 
       {/* ── Row 3: Live charts ── */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
+      <div className="layout-grid layout-charts" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 1fr 1fr)", gap: 10 }}>
         <MiniChart title="Ambient Temperature (°C)" color="#00c8e8" valueLabel="-25°C NOW">
           <ResponsiveContainer width="100%" height={80}>
             <AreaChart data={tempData} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
@@ -326,7 +326,7 @@ export default function Overview({ station }: { station: string }) {
       </div>
 
       {/* ── Demo story footer (5-minute demo guide) ── */}
-      <div style={{ borderRadius: 8, padding: "12px 16px", background: "rgba(167,139,250,0.04)", border: "1px solid rgba(167,139,250,0.12)", display: "flex", alignItems: "center", gap: 16 }}>
+      <div className="layout-wrap" style={{ borderRadius: 8, padding: "12px 16px", background: "rgba(167,139,250,0.04)", border: "1px solid rgba(167,139,250,0.12)", display: "flex", alignItems: "center", gap: 16 }}>
         <span style={{ fontFamily: "'JetBrains Mono'", fontSize: 9, color: "#a78bfa", letterSpacing: "0.12em", whiteSpace: "nowrap" }}>◈ DEMO FLOW</span>
         {["1. Dashboard & telemetry", "→ 2. Digital Twin asset", "→ 3. Predictions", "→ 4. Simulate −35°C", "→ 5. Risk escalates", "→ 6. Decision engine", "→ 7. Scenario report"].map((step, i) => (
           <span key={i} style={{ fontSize: 10, color: i === 0 ? "#a78bfa" : "#475569", fontFamily: i === 0 ? "'JetBrains Mono'" : "inherit" }}>{step}</span>

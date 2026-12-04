@@ -664,3 +664,47 @@ html[data-theme="light"] [style*="rgb(15, 23, 42)"] {
 html[data-theme="light"] [style*="rgb(255, 255, 255)"] {
   border-color: var(--border-soft);
 }
+
+/* Dashboard layouts: keep desktop columns, then reflow cards instead of clipping on phones. */
+.layout-grid { --antaris-grid: initial; }
+.data-table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.equipment-inspector { max-width: 100%; overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 1050px) {
+  .layout-grid > * { min-width: 0; }
+  .layout-wide { --antaris-grid: repeat(2, minmax(0, 1fr)); }
+  .layout-wide > :last-child { grid-column: 1 / -1; }
+  .layout-metrics { --antaris-grid: repeat(3, minmax(0, 1fr)); }
+  .layout-cards { --antaris-grid: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .content-area { padding-bottom: max(60px, env(safe-area-inset-bottom)); }
+  .dashboard-page {
+    min-width: 0;
+    padding: 16px 13px 24px !important; /* Override the original desktop inline padding. */
+    overflow-wrap: anywhere;
+  }
+  .dashboard-page > * { min-width: 0; }
+  .layout-wide, .layout-split, .layout-cards, .layout-charts, .layout-comparison {
+    --antaris-grid: minmax(0, 1fr);
+  }
+  .layout-metrics { --antaris-grid: repeat(2, minmax(0, 1fr)); }
+  .layout-wrap { flex-wrap: wrap; }
+  .layout-wrap > * { min-width: 0; max-width: 100%; }
+  .simulation-config { position: static !important; /* The form scrolls with its results on phones. */ }
+  .data-table-wrap .data-table { min-width: 34rem; }
+  .dashboard-page .btn-primary, .dashboard-page .btn-secondary, .dashboard-page .btn-ghost,
+  .twin-controls button, .mobile-menu, .notification { min-height: 44px; }
+  .mobile-menu, .notification, .twin-controls button { min-width: 44px; }
+  .equipment-maintenance-row { flex-wrap: wrap; }
+  .equipment-maintenance-row > .layout-wrap { flex: 1 0 100%; }
+  .twin-page .twin-layout { min-height: 0; }
+  .twin-page .twin-viewport { min-height: 0; height: clamp(280px, 52vh, 440px); }
+  .twin-page .viewport-hud { left: 10px; top: 10px; }
+  .twin-page .viewport-legend { inset: auto 8px 28px; flex-wrap: wrap; gap: 5px 8px; }
+  .twin-page .viewport-help { left: 8px; right: 8px; bottom: 7px; line-height: 1.25; }
+  .twin-page .twin-controls { flex-wrap: wrap; }
+  .ai-panel { height: min(560px, calc(100dvh - 20px)); }
+}
+@media (max-width: 359px) {
+  .layout-metrics { --antaris-grid: minmax(0, 1fr); }
+}

@@ -31,8 +31,8 @@ const statusColors: Record<string, string> = {
 
 export default function Energy() {
   return (
-    <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+    <div className="dashboard-page" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
+      <div className="layout-wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
           <h1 className="font-display" style={{ fontSize: 24, fontWeight: 700, letterSpacing: "0.06em", color: "#e2e8f0" }}>
             ENERGY COMMAND
@@ -42,7 +42,7 @@ export default function Energy() {
       </div>
 
       {/* KPIs */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 10 }}>
+      <div className="layout-grid layout-metrics" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, repeat(5, 1fr))", gap: 10 }}>
         {[
           { label: "Generation", value: "185 kW", color: "#10b981" },
           { label: "Consumption", value: "182 kW", color: "#00c8e8" },
@@ -57,10 +57,10 @@ export default function Energy() {
         ))}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+      <div className="layout-grid layout-charts" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 1fr)", gap: 16 }}>
         {/* Generation vs Consumption Chart */}
         <div className="chart-container">
-          <div style={{ marginBottom: 12, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
+          <div className="layout-wrap" style={{ marginBottom: 12, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
             <div>
               <div style={{ fontSize: 13, fontWeight: 600, color: "#94a3b8" }}>Generation vs Consumption</div>
               <div className="section-label" style={{ marginTop: 2 }}>24-hour power balance</div>
@@ -111,7 +111,7 @@ export default function Energy() {
       </div>
 
       {/* Generator status + Energy flow */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+      <div className="layout-grid layout-split" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 1fr)", gap: 16 }}>
         {/* Generator status */}
         <div className="glass" style={{ borderRadius: 8, padding: 16 }}>
           <div className="section-label" style={{ marginBottom: 12 }}>Generator & Storage Status</div>
@@ -168,7 +168,7 @@ export default function Energy() {
             {/* Arrow */}
             <div style={{ display: "flex", justifyContent: "center", color: "#00c8e8" }}>↓</div>
             {/* Consumers */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+            <div className="layout-grid layout-metrics" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 1fr)", gap: 6 }}>
               {[
                 { label: "Heating", value: "68 kW", pct: 37, color: "#ef4444" },
                 { label: "Laboratory", value: "28 kW", pct: 15, color: "#8b5cf6" },

@@ -42,7 +42,7 @@ const statusColors: Record<string, string> = {
 
 export default function Predictions() {
   return (
-    <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="dashboard-page" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 16 }}>
       <div>
         <h1 className="font-display" style={{ fontSize: 24, fontWeight: 700, letterSpacing: "0.06em", color: "#e2e8f0" }}>
           AI PREDICTION CENTER
@@ -50,7 +50,7 @@ export default function Predictions() {
         <p style={{ fontSize: 13, color: "#64748b" }}>Machine learning forecasts · Anomaly detection · Risk assessment</p>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+      <div className="layout-grid layout-charts" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 1fr)", gap: 14 }}>
         {/* Energy forecast */}
         <PredCard
           title="Energy Forecast"
@@ -189,19 +189,19 @@ function PredCard({ title, sub, current, predicted, risk, riskColor, trend, chil
   return (
     <div className="glass" style={{ borderRadius: 8, padding: 16, position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: `linear-gradient(90deg, transparent, ${riskColor}, transparent)` }} />
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
+      <div className="layout-wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
         <div>
           <div style={{ fontSize: 13, fontWeight: 600, color: "#94a3b8" }}>{title}</div>
           <div className="section-label" style={{ marginTop: 2 }}>{sub}</div>
         </div>
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        <div className="layout-wrap" style={{ display: "flex", gap: 8, alignItems: "center" }}>
           <span className="font-mono" style={{ fontSize: 10, color: "#475569" }}>{trend}</span>
           <span style={{ padding: "2px 8px", background: `${riskColor}12`, border: `1px solid ${riskColor}30`, borderRadius: 3, fontSize: 9, fontFamily: "JetBrains Mono", color: riskColor, letterSpacing: "0.08em" }}>
             {risk} RISK
           </span>
         </div>
       </div>
-      <div style={{ display: "flex", gap: 20, marginBottom: 12 }}>
+      <div className="layout-wrap" style={{ display: "flex", gap: 20, marginBottom: 12 }}>
         <div>
           <div className="section-label" style={{ marginBottom: 2 }}>{current.label}</div>
           <div className="font-display" style={{ fontSize: 18, fontWeight: 700, color: "#e2e8f0" }}>{current.value}</div>

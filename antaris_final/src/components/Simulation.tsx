@@ -90,8 +90,8 @@ export default function Simulation() {
   const genFailed = params.gen2Status === "FAILURE";
 
   return (
-    <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 14 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+    <div className="dashboard-page" style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 14 }}>
+      <div className="layout-wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <div>
           <h1 className="font-display" style={{ fontSize: 24, fontWeight: 700, letterSpacing: "0.06em", color: "#e2e8f0" }}>
             WHAT-IF SIMULATION
@@ -99,16 +99,16 @@ export default function Simulation() {
           <p style={{ fontSize: 13, color: "#64748b" }}>Model station behavior before making operational decisions · Cascading impact analysis</p>
         </div>
         {sim && (
-          <div style={{ display: "flex", gap: 8 }}>
+          <div className="layout-wrap" style={{ display: "flex", gap: 8 }}>
             <button onClick={() => alert("Comparing Scenario to Baseline...")} className="btn-secondary" style={{ fontSize: 12 }}>Compare Scenarios</button>
             <button onClick={() => alert("Report Exported: simulation_run_2026.pdf")} className="btn-ghost" style={{ fontSize: 12 }}>Export Report</button>
           </div>
         )}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "290px 1fr", gap: 14, alignItems: "start" }}>
+      <div className="layout-grid layout-split" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 290px 1fr)", gap: 14, alignItems: "start" }}>
         {/* Config panel */}
-        <div className="glass-strong" style={{ borderRadius: 8, padding: 20, position: "sticky", top: 0 }}>
+        <div className="glass-strong simulation-config" style={{ borderRadius: 8, padding: 20, position: "sticky", top: 0 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
             <div className="section-label">Scenario Parameters</div>
             <button onClick={() => { setParams(defaults); setResult(null); }} style={{ fontSize: 10, color: "#475569", background: "none", border: "none", cursor: "pointer" }}>Reset</button>
@@ -151,7 +151,7 @@ export default function Simulation() {
             {/* Gen G-02 toggle */}
             <div>
               <div className="section-label" style={{ marginBottom: 7 }}>Generator G-02</div>
-              <div style={{ display: "flex", gap: 6 }}>
+              <div className="layout-wrap" style={{ display: "flex", gap: 6 }}>
                 {(["ONLINE", "FAILURE"] as const).map(s => (
                   <button key={s} onClick={() => setParams(p => ({ ...p, gen2Status: s }))}
                     style={{
@@ -187,7 +187,7 @@ export default function Simulation() {
         {/* Results */}
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {/* State comparison */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <div className="layout-grid layout-cards" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 1fr)", gap: 12 }}>
             <StateCard label="CURRENT STATE" color="#00c8e8" energy={185} fuel={defaults.fuelLevel} battery={defaults.batteryLevel} risk="LOW" dimmed={!!sim}/>
             <StateCard
               label="SIMULATED STATE" color={sim?.riskColor ?? "#475569"}
@@ -205,7 +205,7 @@ export default function Simulation() {
 
           {/* Timeline charts */}
           {sim && (
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+            <div className="layout-grid layout-charts" style={{ display: "grid", gridTemplateColumns: "var(--antaris-grid, 1fr 1fr)", gap: 12 }}>
               <div className="chart-container">
                 <div style={{ marginBottom: 8, fontSize: 12, fontWeight: 600, color: "#94a3b8" }}>Energy Load — {params.duration}h Projection</div>
                 <ResponsiveContainer width="100%" height={120}>
@@ -250,7 +250,7 @@ export default function Simulation() {
                   </div>
                 ))}
               </div>
-              <div style={{ display: "flex", gap: 8 }}>
+              <div className="layout-wrap" style={{ display: "flex", gap: 8 }}>
                 <button onClick={() => alert("Scenario applied to active operation parameters.")} className="btn-primary" style={{ fontSize: 12, padding: "8px 16px" }}>Apply Scenario</button>
                 <button onClick={() => alert("Comparing Scenario to Baseline...")} className="btn-secondary" style={{ fontSize: 12, padding: "8px 16px" }}>Compare Scenarios</button>
                 <button onClick={() => alert("Report Exported: simulation_run_2026.pdf")} className="btn-ghost" style={{ fontSize: 12, padding: "8px 16px" }}>Export Report</button>
